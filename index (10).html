@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mahalakshmi Ramachandran Digital Portfolio</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .slideshow-container {
+      width: 80%;
+      max-width: 700px;
+      position: relative;
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+    .slide {
+      display: none;
+      padding: 20px;
+      font-size: 18px;
+      color: #333;
+    }
+    .active {
+      display: block;
+    }
+    .buttons {
+      margin-top: 20px;
+    }
+    button {
+      background: #4f46e5;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 0 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #4338ca;
+    }
+  </style>
+</head>
+<body>
+  <div class="slideshow-container">
+    <!-- Slide 1 -->
+    <div class="slide active">
+      <h2>Welcome to My Digital Portfolio</h2>
+      <p><strong>Name:</strong> Mahalakshmi Ramachandran</p>
+      <p><strong>Class:</strong> 2nd BSC CS - B2</p>
+    </div><!-- Slide 2 -->
+<div class="slide">
+  <h2>About Me</h2>
+  <p>I am a Computer Science student with a passion for technology, coding, and creativity.</p>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide">
+  <h2>My Skills</h2>
+  <ul style="list-style:none; padding:0;">
+    <li>💻 HTML, CSS, JavaScript</li>
+    <li>🖥️ Python & Java Basics</li>
+    <li>📊 Data Handling & SQL</li>
+    <li>🎨 Creative Design</li>
+  </ul>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide">
+  <h2>Thank You!</h2>
+  <p>Explore my projects and skills in this portfolio.</p>
+</div>
+
+<!-- Buttons -->
+<div class="buttons">
+  <button onclick="prevSlide()">⬅ Previous</button>
+  <button onclick="nextSlide()">Next ➡</button>
+</div>
+
+  </div>  <script>
+    let slides = document.querySelectorAll(".slide");
+    let current = 0;
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove("active");
+        if (i === index) {
+          slide.classList.add("active");
+        }
+      });
+    }
+
+    function nextSlide() {
+      current = (current + 1) % slides.length;
+      showSlide(current);
+    }
+
+    function prevSlide() {
+      current = (current - 1 + slides.length) % slides.length;
+      showSlide(current);
+    }
+  </script></body>
+</html>
